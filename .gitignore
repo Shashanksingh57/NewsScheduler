@@ -1,0 +1,70 @@
+# Xcode
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+!*.xcodeproj/xcshareddata/
+*.xcworkspace/*
+!*.xcworkspace/contents.xcworkspacedata
+!*.xcworkspace/xcshareddata/
+xcuserdata/
+DerivedData/
+*.moved-aside
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+
+# Python
+applenews_backend/venv/
+applenews_backend/__pycache__/
+applenews_backend/*.pyc
+applenews_backend/*.pyo
+applenews_backend/*.pyd
+applenews_backend/.Python
+applenews_backend/*.so
+applenews_backend/*.egg
+applenews_backend/*.egg-info/
+applenews_backend/dist/
+applenews_backend/build/
+
+# Database
+applenews_backend/*.db
+applenews_backend/*.sqlite
+applenews_backend/*.sqlite3
+
+# Environment
+applenews_backend/.env
+applenews_backend/.venv
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.Spotlight-V100
+.Trashes
+
+# Temporary files
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+
+# Build files
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.build/
+Packages/
+Package.pins
+Package.resolved
+*.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
