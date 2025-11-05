@@ -51,6 +51,16 @@ class SimpleRecommender:
             if item.get('source'):
                 profile['favorite_sources'][item['source']] += weight
 
+            # Track topic preferences
+            topics = item.get('topics', [])
+            for topic in topics:
+                profile['favorite_topics'][topic] += weight
+
+            # Track keyword preferences
+            keywords = item.get('keywords', [])
+            for keyword in keywords:
+                profile['favorite_keywords'][keyword] += weight
+
             # Track time-of-day patterns
             timestamp = item.get('timestamp')
             if timestamp:
@@ -69,6 +79,7 @@ class SimpleRecommender:
         # Normalize scores (convert to 0-1 range)
         profile['favorite_sources'] = self._normalize_scores(dict(profile['favorite_sources']))
         profile['favorite_topics'] = self._normalize_scores(dict(profile['favorite_topics']))
+        profile['favorite_keywords'] = self._normalize_scores(dict(profile['favorite_keywords']))
 
         logger.info(f"Built user profile from {len(history)} reading history items")
 

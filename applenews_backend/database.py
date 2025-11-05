@@ -237,27 +237,62 @@ class Database:
         return row_id
 
     def get_reading_history(self, limit: int = 100, liked_only: bool = False) -> List[Dict]:
-        """Get reading history"""
+        """
+        Get reading history with topics and keywords from articles table
+        Uses LEFT JOIN to include article metadata for building user preferences
+        """
         conn = self.get_connection()
         cursor = conn.cursor()
 
+        # JOIN with articles table to get topics and keywords
         if liked_only:
             query = '''
-                SELECT * FROM reading_history
-                WHERE liked = 1
-                ORDER BY timestamp DESC
+                SELECT
+                    rh.id,
+                    rh.article_id,
+                    rh.article_title,
+                    rh.article_url,
+                    rh.source,
+                    rh.timestamp,
+                    rh.liked,
+                    rh.opened_from_app,
+                    a.topics,
+                    a.keywords
+                FROM reading_history rh
+                LEFT JOIN articles a ON rh.article_id = a.id
+                WHERE rh.liked = 1
+                ORDER BY rh.timestamp DESC
                 LIMIT ?
             '''
         else:
             query = '''
-                SELECT * FROM reading_history
-                ORDER BY timestamp DESC
+                SELECT
+                    rh.id,
+                    rh.article_id,
+                    rh.article_title,
+                    rh.article_url,
+                    rh.source,
+                    rh.timestamp,
+                    rh.liked,
+                    rh.opened_from_app,
+                    a.topics,
+                    a.keywords
+                FROM reading_history rh
+                LEFT JOIN articles a ON rh.article_id = a.id
+                ORDER BY rh.timestamp DESC
                 LIMIT ?
             '''
 
         cursor.execute(query, (limit,))
 
-        history = [dict(row) for row in cursor.fetchall()]
+        history = []
+        for row in cursor.fetchall():
+            item = dict(row)
+            # Parse JSON arrays for topics and keywords
+            item['topics'] = json.loads(item['topics']) if item['topics'] else []
+            item['keywords'] = json.loads(item['keywords']) if item['keywords'] else []
+            history.append(item)
+
         conn.close()
 
         return history
